@@ -59,7 +59,7 @@ const PARKS = [
   { name: 'Snowpark Ischgl', gebiet: 'Silvretta Arena', region: 'Paznaun', auto: true,
     elemente: ['Kicker', 'Rails', 'Boxen', 'Tubes', 'Airbag'], setup: '16 Obstacles in zwei Bereichen, dazu Funline und Speedstrecke.',
     freizeitticket: true, freizeitticketInfo: '3 Zutritte pro Saison, nur ab Ischgl, nicht an Konzerttagen', snowcard: true, snowcardInfo: 'Nicht an Konzerttagen', link: 'https://www.ischgl.com/en/activities/ischgl-snow-park_activity_100178213',
-    instagram: 'ischgl_com', instagramVon: 'Skigebiet', termine: [] },
+    instagram: 'ischglsnowpark', instagramVon: 'Park', termine: [] },
   { name: 'Snowpark Fiss', gebiet: 'Serfaus-Fiss-Ladis', region: 'Oberland', auto: true,
     elemente: ['Kicker', 'Boxen', 'Rails', 'Tubes', 'Airbag'], setup: 'Elemente laut tirol.at für die Parks im ganzen Skigebiet.',
     freizeitticket: false, snowcard: true, link: 'https://www.serfaus-fiss-ladis.at/en/Winter-holiday/Ski-area',
