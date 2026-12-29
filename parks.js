@@ -18,7 +18,7 @@ const PARKS = [
       { datum: '2026-12-30', titel: 'Pre-Silvester Session' },
       { datum: '2027-01-09', titel: 'Ski Session im Golden Roofpark' },
       { datum: '2027-01-23', bis: '2027-01-24', titel: 'Goodboards Testtour' },
-      { datum: '2027-02-13', titel: 'Shred Life Slopestyle Contest' },
+      { datum: '2027-02-13', titel: 'Shred Life Slopestyle Contest (Ride Wild Tour)' },
       { datum: '2027-03-06', titel: 'Banked Slalom Tirol' },
     ] },
   { name: 'Snowpark Patscherkofel', gebiet: 'Patscherkofel', region: 'Innsbruck', status: 'geschlossen', statusInfo: 'Geschlossen laut persönlicher Meldung vom 29.12.', geprueft: '2026-12-29',
@@ -101,7 +101,7 @@ const PARKS = [
     elemente: ['Kicker', 'Rails', 'Tubes'], setup: 'Set-up 26/27: Small Line mit Tabletops von 5 und 6 m. Jib Line mit Flat Tube, Down Tube, Down Industry, Down Industry Donkey, Escalator Rail, Flat Down Rail und S-Rail. Täglich 9:30 bis 16 Uhr.',
     freizeitticket: false, snowcard: true, link: 'https://www.almbahn.at/de/winter/skigebiet/snowpark/',
     instagram: 'snowparkehrwalderalm', instagramVon: 'Park', termine: [
-      { datum: '2027-01-30', titel: 'Ehrwalder Almshred' },
+      { datum: '2027-01-30', titel: 'Ehrwalder Almshred (Ride Wild Tour)' },
       { datum: '2027-02-07', titel: 'Austria Snowpark Day' },
       { datum: '2027-03-07', titel: 'Girls Shred Session' },
       { datum: '2027-03-14', titel: 'Austria Snowpark Day' },
