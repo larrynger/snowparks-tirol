@@ -1,6 +1,6 @@
 // Automatisch erzeugt von abruf.py. Nicht von Hand ändern.
 const STATUS = {
-  "abgerufen": "2026-12-29T14:20+01:00",
+  "abgerufen": "2026-12-29T16:03+01:00",
   "parks": {
     "AREA 47 Snowpark Sölden": {
       "status": "offen",
