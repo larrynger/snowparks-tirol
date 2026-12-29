@@ -164,10 +164,10 @@ const tm=(d,o={day:'numeric',month:'numeric'})=>d.toLocaleDateString('de-AT',o);
 const tage=e=>{const a=tag(e.datum),b=tag(e.bis||e.datum);
  return+a===+b?tm(a):a.getMonth()===b.getMonth()?`${a.getDate()}. bis ${tm(b)}`:`${tm(a)} bis ${tm(b)}`};
 const wtag=e=>{const w=s=>tag(s).toLocaleDateString('de-AT',{weekday:'long'});return e.bis?`${w(e.datum)} bis ${w(e.bis)}`:w(e.datum)};
-const ALLE=DATEN.flatMap(p=>(p.termine||[]).map(e=>({...e,p}))).filter(e=>tag(e.bis||e.datum)>=heute).sort((a,b)=>a.datum.localeCompare(b.datum)||a.p.name.localeCompare(b.p.name,'de'));
+const ALLE=[...DATEN.flatMap(p=>(p.termine||[]).map(e=>({...e,p}))),...(typeof WEITERE_TERMINE==='undefined'?[]:WEITERE_TERMINE).map(e=>({...e,p:e}))].filter(e=>tag(e.bis||e.datum)>=heute).sort((a,b)=>a.datum.localeCompare(b.datum)||a.p.name.localeCompare(b.p.name,'de'));
 const kalender=l=>{const g=new Map();
  for(const e of l){const m=monat(tag(e.datum));g.set(m,[...(g.get(m)||[]),e])}
- return[...g].map(([m,es])=>`<section><h2>${esc(m)}</h2><ul>${es.map(e=>`<li><p class="tage">${tage(e)}</p><div><p class="titel">${esc(e.titel)}</p><p class="ort">${esc(wtag(e))}</p></div><p><a href="${esc(e.p.link)}" target="_blank" rel="noopener">${esc(e.p.name)}</a><br><span class="ort">${esc(e.p.gebiet)}</span></p></li>`).join('')}</ul></section>`).join('')};
+ return[...g].map(([m,es])=>`<section><h2>${esc(m)}</h2><ul>${es.map(e=>`<li><p class="tage">${tage(e)}</p><div><p class="titel">${esc(e.titel)}</p><p class="ort">${esc(wtag(e))}</p>${e.instagram?`<p><a href="https://www.instagram.com/${encodeURIComponent(e.instagram)}/" target="_blank" rel="noopener">Instagram der Veranstaltung</a></p>`:''}</div><p><a href="${esc(e.p.link)}" target="_blank" rel="noopener">${esc(e.p.name)}</a><br><span class="ort">${esc(e.p.gebiet)}</span></p></li>`).join('')}</ul></section>`).join('')};
 const zeig=()=>{
  const q=$('q').value.trim().toLowerCase(),k=$('a-termine').checked;
  $('list').hidden=k;$('kalender').hidden=!k;$('fe').hidden=k;$('nur').hidden=k;

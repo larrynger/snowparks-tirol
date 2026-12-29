@@ -186,3 +186,12 @@ const PARKS = [
     freizeitticket: false, snowcard: true, link: 'https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/funslope-familypark.html',
     instagram: 'wildkogelarena', instagramVon: 'Skigebiet', termine: [] },
 ];
+
+// Veranstaltungen ohne eigenen Park auf dieser Seite. Sie stehen nur im Kalender.
+// name: Ort der Veranstaltung. link: Seite zur Veranstaltung. Übrige Felder wie oben.
+const WEITERE_TERMINE = [
+  { datum: '2027-04-10', bis: '2027-04-11', titel: '5 Jahre Styland Sessions',
+    name: 'Hochoetz', gebiet: 'Oetz', region: 'Ötztal', freizeitticket: false, snowcard: true,
+    link: 'https://www.oetztal.com/de/events-freizeittipps/veranstaltungskalender/5-jahre-styland-sessions.e-9876a7f3-4132-49ac-ba9e-70a6123c6131',
+    instagram: 'styland_sessions' },
+];
