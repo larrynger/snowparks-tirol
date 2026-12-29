@@ -10,7 +10,7 @@ const PARKS = [
   { name: 'Nordkette Skylinepark', gebiet: 'Nordkette', region: 'Innsbruck', auto: true,
     elemente: ['Kicker', 'Rails', 'Tubes'], setup: 'Anspruchsvoll, mit großer Kicker-Line.',
     freizeitticket: true, snowcard: true, snowcardInfo: 'Gilt nicht für die Hungerburgbahn', link: 'https://nordkette.com/',
-    instagram: 'nordketteskylinepark', instagramVon: 'Skigebiet', termine: [] },
+    instagram: 'nordketteskylinepark', instagramVon: 'Park', termine: [] },
   { name: 'Golden Roofpark', gebiet: 'Axamer Lizum', region: 'Innsbruck', auto: true,
     elemente: ['Kicker', 'Rails', 'Boxen'], setup: 'Beim Karleiten-Lift, für jede Könnerstufe.',
     freizeitticket: true, snowcard: true, link: 'https://www.axamer-lizum.at/winter',
@@ -30,7 +30,7 @@ const PARKS = [
   { name: 'DIY Snowpark Götzens', gebiet: 'Muttereralm, Mutters', region: 'Innsbruck', status: 'offen', statusInfo: 'Offen laut persönlicher Meldung vom 29.12. Skibetrieb auf der Muttereralm bis 14.3.2027.', geprueft: '2026-12-29',
     elemente: [], setup: 'Von den Ridern selbst gebaut und deshalb wechselnd. An der Bergstation der Nockspitzbahn, für Anfänger bis Profis.',
     freizeitticket: true, snowcard: true, link: 'https://www.muttereralm.at/winter/snowpark',
-    instagram: 'innsbruck_muttereralm', instagramVon: 'Skigebiet', termine: [
+    instagram: 'diy_snowpark_goetzens', instagramVon: 'Park', termine: [
       { datum: '2027-03-13', titel: 'Waterslide Contest' },
     ] },
   { name: 'KPark', gebiet: 'Kühtai', region: 'Sellraintal', auto: true,
@@ -137,7 +137,7 @@ const PARKS = [
   { name: 'Snowpark Hanglalm', gebiet: 'KitzSki', region: 'Kitzbühel', status: 'unbekannt', geprueft: null,
     elemente: ['Kicker', 'Rails', 'Boxen'], setup: '18 Kicker, 7 Rails, 10 Boxen, 7 Jibs und ein Special.',
     freizeitticket: false, snowcard: true, link: 'https://www.kitzski.at/de/skigebiet-tirol/familie-kinder/kitzski-snowpark-hanglalm.html',
-    instagram: 'kitzski', instagramVon: 'Skigebiet', termine: [
+    instagram: 'snowparkkitzbuehel', instagramVon: 'Park', termine: [
       { datum: '2027-01-09', titel: 'KSC Coaching' },
       { datum: '2027-01-16', titel: 'STT Family Day (Kitzbüheler Horn)' },
       { datum: '2027-01-23', titel: 'KSC Coaching (Kitzbüheler Horn)' },
