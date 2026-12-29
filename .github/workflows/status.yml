@@ -33,8 +33,12 @@ jobs:
       - name: Website zusammenstellen
         run: |
           mkdir _site
-          cp index.html parks.js status.js _site/
+          cp index.html parks.js status.js sitemap.xml _site/
           if [ -d fotos ]; then cp -r fotos _site/; fi
+      - name: Parkliste für Suchmaschinen einbauen
+        # Schlägt das fehl, geht die Seite ohne fest eingebaute Liste online.
+        continue-on-error: true
+        run: node seite.js parks.js index.html _site/index.html
       - uses: actions/upload-pages-artifact@v5
       - id: pages
         uses: actions/deploy-pages@v5
