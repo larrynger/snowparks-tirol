@@ -1,6 +1,6 @@
 // Automatisch erzeugt von abruf.py. Nicht von Hand ändern.
 const STATUS = {
-  "abgerufen": "2026-12-29T13:05+01:00",
+  "abgerufen": "2026-12-29T13:17+01:00",
   "parks": {
     "Action-Park Kreuzwiese": {
       "status": "geschlossen",
