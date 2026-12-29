@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snowparks Tirol</title>
+<meta name="description" content="Welcher Snowpark in Tirol hat offen, was ist aufgebaut und gilt das Freizeitticket oder die Snow Card?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#1a6fc8,#123a63);--sky2:light-dark(#a9dcff,#2a6a9c);--far:light-dark(#d3ecff,#3f7fae);--mid:light-dark(#8cc4ee,#24577f);
+--snow:light-dark(#ffffff,#10202e);--shade:light-dark(#dcebf7,#1b3245);--ink:light-dark(#0c2233,#eef6fc);--soft:light-dark(#4a6072,#a9bfd0);
+--hot:light-dark(#d81e5b,#ff6f9c);--open:light-dark(#0b7a4b,#5fdc9f);--metal:light-dark(#0c2233,#d5e6f3);--on:light-dark(#ffffff,#10202e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+header{position:relative;background:linear-gradient(var(--sky),var(--sky2));overflow:hidden;min-height:clamp(290px,36vw,410px)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .in{position:relative;padding-top:clamp(24px,4vw,52px)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0;color:#fff;max-width:12ch;text-shadow:0 1px 10px #0b3a6655}
+header p{margin:12px 0 0;color:#fff;font-size:18px;font-weight:500;max-width:30ch;text-shadow:0 1px 8px #0b3a6688}
+form{display:flex;flex-wrap:wrap;gap:10px;padding-block:20px 12px}
+input[type=search]{flex:1 1 240px;min-height:44px;font:inherit;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--snow);color:inherit}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label.t{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;background:var(--shade);font-weight:500;cursor:pointer}
+label.t input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+label.t:has(:checked){background:var(--ink);color:var(--on)}
+label.t:has(:focus-visible),input[type=search]:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#info{margin:0;padding-bottom:10px;color:var(--soft)}
+#list{list-style:none;margin:0;padding:0 0 48px}
+#list li{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:8px 28px;padding-block:24px;border-top:1px solid var(--shade)}
+h2{font-size:24px;line-height:1.15;margin:0}
+#list p{margin:0}
+.ort,.klein{color:var(--soft)}.klein{font-size:14px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;margin-top:8px}
+.st::before{content:"";width:12px;height:12px;border-radius:50%;border:3px solid var(--soft)}
+.offen{color:var(--open)}.offen::before{background:var(--open);border-color:var(--open)}
+.zu{color:var(--hot)}.zu::before{border-radius:0;height:4px;width:14px;border:0;background:var(--hot)}
+.alt{color:var(--soft)}.alt::before{background:none;border:3px solid var(--soft);border-radius:50%;width:12px;height:12px}
+.line{display:block;width:100%;height:58px;margin-bottom:6px}
+.teile{font-weight:700}
+dl{margin:0;display:grid;gap:8px;align-content:start}
+dl div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:8px}
+dt{color:var(--soft)}dd{margin:0;font-weight:700}dd small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.nein{font-weight:400;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+#list a{display:inline-block;padding-block:6px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:var(--on);cursor:pointer}
+#leer{padding:32px 0 56px}
+footer{background:var(--shade);padding-block:32px}
+footer p{max-width:70ch;margin:0 0 10px}
+figure{margin:0}
+figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+figure.leer{aspect-ratio:4/3;border:2px dashed var(--mid);border-radius:8px;display:grid;place-items:center;text-align:center;padding:10px}
+figcaption{font-size:14px;color:var(--soft)}
+h3{font-size:16px;margin:14px 0 2px}
+.termine{list-style:none;margin:0;padding:0}
+#list .termine li{display:block;padding:2px 0;border:0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){#list li{grid-template-columns:200px minmax(0,1fr);gap:16px 24px}}
+@media(max-width:600px){header{min-height:400px}header svg{top:auto;height:240px}form>*{flex-basis:100%}#list li{grid-template-columns:minmax(0,1fr);gap:14px}figure.leer{aspect-ratio:auto;min-height:60px}}
+</style>
+</head>
+<body>
+<header class="band">
+<svg viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<path d="M0 300 150 240 260 265 480 110 580 220 700 90 860 230 990 130 1200 260V400H0Z" fill="var(--far)"/>
+<path d="M480 110 580 220 540 300 440 240ZM700 90 860 230 800 320 690 210ZM990 130 1200 260V330L1000 230Z" fill="var(--mid)" opacity=".55"/>
+<path d="M0 345Q300 270 620 335T1200 300V400H0Z" fill="var(--mid)"/>
+<path d="M0 385Q260 335 560 372L700 372Q800 368 850 285L872 285 872 372Q1010 362 1200 380V400H0Z" fill="var(--snow)"/>
+<path d="M850 285 872 285 872 374 838 374Q852 330 850 285Z" fill="var(--shade)"/>
+<g transform="translate(985 165) rotate(-24)"><rect x="-46" y="34" width="96" height="8" rx="4" fill="var(--hot)"/>
+<g fill="none" stroke="#0c2233" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M-24 32-20 10 0 0M26 32 24 8 0 0"/></g>
+<g fill="none" stroke="#d81e5b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M0-2 10-34"/></g>
+<g fill="none" stroke="#d81e5b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M10-34 38-20 34 28M8-34-22-48-40-34"/></g>
+<circle cx="18" cy="-56" r="13" fill="#0c2233"/><path d="M20-60h12v8H20z" fill="#ffd23e"/></g>
+</svg>
+<div class="in"><h1>Snowparks in Tirol</h1><p id="kopf">Wer offen hat, was steht und welches Ticket gilt.</p></div>
+</header>
+<main class="band"><div class="in">
+<form id="f" onsubmit="return false">
+<input type="search" id="q" placeholder="Park, Gebiet oder Region" aria-label="Park, Gebiet oder Region suchen">
+<fieldset><legend>Status und Ticket</legend>
+<label class="t"><input type="checkbox" id="fo">Nur offene</label>
+<label class="t"><input type="checkbox" id="ff">Freizeitticket</label>
+<label class="t"><input type="checkbox" id="fs">Snow Card</label></fieldset>
+<fieldset id="fe"><legend>Set-up</legend></fieldset>
+</form>
+<p id="info" aria-live="polite"></p>
+<ul id="list"></ul>
+<div id="leer" hidden><p>Kein Park passt zu diesen Filtern.</p><button type="button" id="reset">Filter zurücksetzen</button></div>
+</div></main>
+<footer class="band"><div class="in">
+<p><strong>Prototyp.</strong> Der Status kommt bei den meisten Parks automatisch von der Seite des Skigebiets, bei den übrigen wird er von Hand eingetragen. Schau vor der Anfahrt auf die verlinkte Seite des Skigebiets.</p>
+<p>Das Set-up ist die allgemeine Beschreibung der Betreiber oder von tirol.at, nicht unbedingt der heutige Aufbau. Parks in Vorarlberg und Salzburg sind dabei, wenn eines der Tickets dort gilt.</p>
+<p>Tickets laut <a href="https://www.freizeitticket.at/winter/ski-snowboard/">Partnerliste des Freizeittickets</a> (ohne Saisonangabe) und <a href="https://snowcard.tirol.at/">Snow Card Tirol</a> (Winter 2026/27).</p>
+</div></footer>
+<noscript>Bitte JavaScript aktivieren, um die Parks zu sehen.</noscript>
+<script src="parks.js"></script>
+<script src="status.js"></script>
+<script>
+{
+const AUTO=typeof STATUS==='undefined'?{}:STATUS.parks;
+const DATEN=PARKS.map(p=>p.auto?{status:'unbekannt',...p,...AUTO[p.name]}:p);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const heute=new Date();heute.setHours(0,0,0,0);
+const tag=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
+const kurz=s=>tag(s).toLocaleDateString('de-AT',{day:'numeric',month:'numeric',year:'numeric'});
+const frisch=p=>p.geprueft&&tag(p.geprueft)>=heute;
+const ELEMENTE=['Kicker','Rails','Boxen','Tubes'];
+$('fe').insertAdjacentHTML('beforeend',ELEMENTE.map(e=>`<label class="t"><input type="checkbox" id="e-${e}" value="${e}">${e}</label>`).join(''));
+
+// kleine Zeichnungen, Bodenlinie bei y=50, je 70 breit
+const BILD={
+Kicker:'<path d="M4 50Q34 48 42 24H50V50Z" fill="var(--mid)"/>',
+Rails:'<path d="M6 32H20L46 26H62M18 33V50M50 27V50" fill="none" stroke="var(--metal)" stroke-width="4"/>',
+Boxen:'<path d="M8 34H60V50H8Z" fill="var(--hot)"/><path d="M8 34H60V38H8Z" fill="var(--metal)"/>',
+Tubes:'<path d="M12 37H58" stroke="var(--mid)" stroke-width="14" stroke-linecap="round"/><path d="M22 44V50M48 44V50" stroke="var(--metal)" stroke-width="4"/>',
+Hips:'<path d="M4 50 30 22 44 22 64 50Z" fill="var(--mid)"/><path d="M44 22 64 50H40Z" fill="var(--far)"/>',
+Wallrides:'<path d="M26 50 38 10H52L46 50Z" fill="var(--metal)"/>',
+Pipe:'<path d="M2 50V20Q8 46 34 46T66 20V50Z" fill="var(--mid)"/>',
+Miniramp:'<path d="M2 50V28Q10 46 34 46T66 28V50Z" fill="var(--mid)"/>',
+Airbag:'<rect x="6" y="26" width="56" height="24" rx="9" fill="var(--hot)"/>'};
+const line=els=>{const b=els.filter(e=>BILD[e]);if(!b.length)return'';
+ const w=Math.max(b.length*78,390);
+ return`<svg class="line" viewBox="0 0 ${w} 58" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M0 50H${w}V56H0Z" fill="var(--shade)"/>${b.map((e,i)=>`<g transform="translate(${i*78} 0)">${BILD[e]}</g>`).join('')}</svg>`};
+
+const status=p=>{
+ if(p.status==='offen')return frisch(p)?['offen','Offen']:['alt',`Zuletzt offen am ${kurz(p.geprueft)}`];
+ if(p.status==='geschlossen')return frisch(p)?['zu','Geschlossen']:['alt',`Zuletzt geschlossen am ${kurz(p.geprueft)}`];
+ return['','Status unbekannt']};
+const ticket=(ja,note)=>ja?`<dd>Dabei${note?`<small>${esc(note)}</small>`:''}</dd>`:'<dd class="nein">Nicht dabei</dd>';
+const termine=p=>{
+ const zeile=e=>`<li><strong>${kurz(e.datum)}${e.bis?' bis '+kurz(e.bis):''}</strong> ${esc(e.titel)}</li>`;
+ const l=(p.termine||[]).filter(e=>tag(e.bis||e.datum)>=heute).sort((a,b)=>a.datum.localeCompare(b.datum));
+ const mehr=l.slice(2);
+ return'<h3>Veranstaltungen</h3>'+(l.length?`<ul class="termine">${l.slice(0,2).map(zeile).join('')}</ul>${mehr.length?`<details><summary>${mehr.length} weitere</summary><ul class="termine">${mehr.map(zeile).join('')}</ul></details>`:''}`:'<p class="ort">Noch keine Termine eingetragen</p>')};
+const foto=p=>{const f=[...(p.fotos||[])].sort((a,b)=>b.datum.localeCompare(a.datum))[0];
+ return f?`<figure><img src="${esc(f.datei)}" alt="Set-up im ${esc(p.name)} am ${kurz(f.datum)}" loading="lazy"><figcaption>${kurz(f.datum)}${f.von?', Foto: '+esc(f.von):''}</figcaption></figure>`:'<figure class="leer"><figcaption>Foto vom aktuellen Set-up folgt</figcaption></figure>'};
+const insta=p=>p.instagram?`<p><a href="https://www.instagram.com/${encodeURIComponent(p.instagram)}/" target="_blank" rel="noopener">Instagram ${p.instagramVon==='Park'?'des Parks':'des Skigebiets'}</a></p>`:'<p class="ort">Instagram noch nicht eingetragen</p>';
+const karte=p=>{const[k,t]=status(p);return`<li>${foto(p)}<div><h2>${esc(p.name)}</h2><p class="ort">${esc(p.gebiet)}, ${esc(p.region)}</p><p class="st ${k}">${esc(t)}</p>${p.statusInfo?`<p class="klein">${esc(p.statusInfo)}</p>`:''}</div>
+<div>${line(p.elemente)}<p class="teile">${p.elemente.length?esc(p.elemente.join(', ')):'Set-up nicht bekannt'}</p>${p.setup?`<p>${esc(p.setup)}</p>`:''}${termine(p)}</div>
+<div><dl><div><dt>Freizeitticket</dt>${ticket(p.freizeitticket,p.freizeitticketInfo)}</div><div><dt>Snow Card</dt>${ticket(p.snowcard,p.snowcardInfo)}</div></dl>
+<p><a href="${esc(p.link)}" target="_blank" rel="noopener">Zur Quelle</a></p>${insta(p)}<p class="klein">${p.geprueft?(p.auto?'Automatisch geprüft am ':'Geprüft am ')+kurz(p.geprueft):'Status noch nicht geprüft'}</p></div></li>`};
+const rang={offen:0,geschlossen:2};
+const sorted=[...DATEN].sort((a,b)=>(rang[a.status]??1)-(rang[b.status]??1)||a.name.localeCompare(b.name,'de'));
+const zeig=()=>{
+ const q=$('q').value.trim().toLowerCase(),el=ELEMENTE.filter(e=>$('e-'+e).checked);
+ const r=sorted.filter(p=>(!q||[p.name,p.gebiet,p.region].join(' ').toLowerCase().includes(q))&&(!$('fo').checked||p.status==='offen')&&(!$('ff').checked||p.freizeitticket)&&(!$('fs').checked||p.snowcard)&&el.every(e=>p.elemente.includes(e)));
+ $('list').innerHTML=r.map(karte).join('');$('leer').hidden=r.length>0;
+ $('info').textContent=`${r.length} von ${DATEN.length} Parks`};
+const offen=DATEN.filter(p=>p.status==='offen'&&frisch(p)),alt=DATEN.filter(p=>p.status==='offen'&&!frisch(p));
+$('kopf').textContent=offen.length||!alt.length?`${offen.length} von ${DATEN.length} Parks sind heute als offen gemeldet.`:`Achtung, der Status ist nicht von heute. Zuletzt waren ${alt.length} von ${DATEN.length} Parks offen.`;
+$('f').addEventListener('input',zeig);
+$('reset').addEventListener('click',()=>{$('f').reset();zeig()});
+zeig();
+}
+</script>
+</body>
+</html>
