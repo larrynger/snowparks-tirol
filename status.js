@@ -1,6 +1,6 @@
 // Automatisch erzeugt von abruf.py. Nicht von Hand ändern.
 const STATUS = {
-  "abgerufen": "2026-12-29T13:35+01:00",
+  "abgerufen": "2026-12-29T13:38+01:00",
   "parks": {
     "Action-Park Kreuzwiese": {
       "status": "geschlossen",
@@ -36,6 +36,10 @@ const STATUS = {
       "geprueft": "2026-12-29"
     },
     "Nordkette Skylinepark": {
+      "status": "offen",
+      "geprueft": "2026-12-29"
+    },
+    "Snowpark Ehrwalder Alm": {
       "status": "offen",
       "geprueft": "2026-12-29"
     },
