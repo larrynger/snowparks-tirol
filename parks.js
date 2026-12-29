@@ -10,7 +10,7 @@ const PARKS = [
   { name: 'Nordkette Skylinepark', gebiet: 'Nordkette', region: 'Innsbruck', auto: true,
     elemente: ['Kicker', 'Rails', 'Tubes'], setup: 'Anspruchsvoll, mit großer Kicker-Line.',
     freizeitticket: true, snowcard: true, snowcardInfo: 'Gilt nicht für die Hungerburgbahn', link: 'https://nordkette.com/',
-    instagram: 'nordketteinnsbruck', instagramVon: 'Skigebiet', termine: [] },
+    instagram: 'nordketteskylinepark', instagramVon: 'Skigebiet', termine: [] },
   { name: 'Golden Roofpark', gebiet: 'Axamer Lizum', region: 'Innsbruck', auto: true,
     elemente: ['Kicker', 'Rails', 'Boxen'], setup: 'Beim Karleiten-Lift, für jede Könnerstufe.',
     freizeitticket: true, snowcard: true, link: 'https://www.axamer-lizum.at/winter',
