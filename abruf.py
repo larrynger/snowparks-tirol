@@ -80,6 +80,9 @@ QUELLEN = [
     {"url": "https://www.steinplatte.tirol/de/snowpark.html",
      "stand": r"Zuletzt aktualisiert am (?:<!-- -->)?(\d+)\.(\d+)\.(\d+)",
      "parks": {"Snowpark Steinplatte": r'label">([^<]+)</p></div></div><div class="[^"]*"><span>Snowpark Steinplatte</span>'}},
+    {"url": "https://www.almbahn.at/fileadmin/php/livestates.php?group=almbahn_lifte",
+     "stand": r'"ZULETZT_AKTUALISIERT":"(\d+)\.(\d+)\.(\d+)',
+     "parks": {"Snowpark Ehrwalder Alm": r'"NAME":"Snowpark"[^{}]*?"STATUS":"([^"]*)"'}},
 ]
 
 
