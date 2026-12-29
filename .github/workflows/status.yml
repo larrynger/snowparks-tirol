@@ -1,0 +1,40 @@
+name: Status abrufen und Website veröffentlichen
+on:
+  schedule:
+    # Zeiten in UTC, also 7:20 bis 15:20 Uhr Winterzeit, Oktober bis Mai
+    - cron: "20 6-14 * 10-12,1-5 *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: website
+jobs:
+  website:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Status abrufen
+        # Schlägt der Abruf fehl, geht die Seite mit dem letzten Stand online.
+        continue-on-error: true
+        run: python3 abruf.py
+      - name: Neuen Status speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.js
+          git diff --cached --quiet || { git commit -m "Status aktualisiert"; git push; }
+      - name: Website zusammenstellen
+        run: |
+          mkdir _site
+          cp index.html parks.js status.js _site/
+          if [ -d fotos ]; then cp -r fotos _site/; fi
+      - uses: actions/upload-pages-artifact@v5
+      - id: pages
+        uses: actions/deploy-pages@v5
