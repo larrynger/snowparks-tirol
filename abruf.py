@@ -71,6 +71,8 @@ QUELLEN = [
     {"url": "https://www.nauders.com/en/Your-Nauders/Summer--winter-mountain-lifts/Facilities-In-Nauders",
      "mehrere": {"Goldpark Nauders"},
      "parks": {"Goldpark Nauders": r'class="status status--(\w+)"(?:(?!class="status ).)*?> Goldpark (?:Funline|Slopestyle) <'}},
+    {"url": "https://www.soelden.com/de/live-infos/status",
+     "parks": {"AREA 47 Snowpark Sölden": r"Snowpark Giggijoch&quot;,&quot;state&quot;:&quot;(\w+)&quot;"}},
     {"url": "https://www.gurgl.com/de/live-infos/status",
      "parks": {"Familypark Obergurgl": r"Familypark Obergurgl&quot;,&quot;state&quot;:&quot;(\w+)&quot;"}},
     {"url": "https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/anlagen-pisten.html",
