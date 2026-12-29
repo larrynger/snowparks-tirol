@@ -24,7 +24,7 @@ const PARKS = [
   { name: 'Snowpark Patscherkofel', gebiet: 'Patscherkofel', region: 'Innsbruck', status: 'geschlossen', statusInfo: 'Geschlossen laut persönlicher Meldung vom 29.12.', geprueft: '2026-12-29',
     elemente: ['Boxen', 'Tubes', 'Rails', 'Miniramp'], setup: 'Drei Sektionen, vom Anfängerbereich bis zu anspruchsvollen Rail- und Tube-Lines.',
     freizeitticket: true, snowcard: true, link: 'https://www.patscherkofelbahn.at/snowpark/',
-    instagram: '', instagramVon: 'Skigebiet', termine: [
+    instagram: 'snowparkpatscherkofel', instagramVon: 'Park', termine: [
       { datum: '2027-02-06', titel: 'Young Action Day mit gratis Freestyle-Workshops' },
     ] },
   { name: 'DIY Snowpark Götzens', gebiet: 'Muttereralm, Mutters', region: 'Innsbruck', status: 'offen', statusInfo: 'Offen laut persönlicher Meldung vom 29.12. Skibetrieb auf der Muttereralm bis 14.3.2027.', geprueft: '2026-12-29',
@@ -100,7 +100,7 @@ const PARKS = [
   { name: 'Snowpark Ehrwalder Alm', gebiet: 'Ehrwalder Almbahn', region: 'Außerfern', auto: true,
     elemente: ['Kicker', 'Rails', 'Tubes'], setup: 'Set-up 26/27: Small Line mit Tabletops von 5 und 6 m. Jib Line mit Flat Tube, Down Tube, Down Industry, Down Industry Donkey, Escalator Rail, Flat Down Rail und S-Rail. Täglich 9:30 bis 16 Uhr.',
     freizeitticket: false, snowcard: true, link: 'https://www.almbahn.at/de/winter/skigebiet/snowpark/',
-    instagram: 'almbahn.tirol', instagramVon: 'Skigebiet', termine: [
+    instagram: 'snowparkehrwalderalm', instagramVon: 'Park', termine: [
       { datum: '2027-01-30', titel: 'Ehrwalder Almshred' },
       { datum: '2027-02-07', titel: 'Austria Snowpark Day' },
       { datum: '2027-03-07', titel: 'Girls Shred Session' },
@@ -113,7 +113,7 @@ const PARKS = [
   { name: 'Betterpark Hintertux', gebiet: 'Hintertuxer Gletscher', region: 'Zillertal', status: 'unbekannt', statusInfo: 'Laut tirol.at im Herbst und im Frühling bis Juni.', geprueft: null,
     elemente: ['Pipe'], setup: 'Vier Lines für jedes Fahrlevel und eine Superpipe.',
     freizeitticket: false, snowcard: true, link: 'https://www.tirol.at/aktivitaeten/sport/skifahren/snowparks',
-    instagram: '', instagramVon: 'Skigebiet', termine: [
+    instagram: 'betterparkhintertux', instagramVon: 'Park', termine: [
       { datum: '2027-04-24', bis: '2027-04-25', titel: 'Zillertal Välley Rälley, Finale' },
     ] },
   { name: 'Snowpark Gerlos', gebiet: 'Zillertal Arena', region: 'Zillertal', auto: true,
