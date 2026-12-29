@@ -18,7 +18,7 @@ const PARKS = [
       { datum: '2026-12-30', titel: 'Pre-Silvester Session' },
       { datum: '2027-01-23', titel: 'Goodboards Testtour' },
     ] },
-  { name: 'Snowpark Patscherkofel', gebiet: 'Patscherkofel', region: 'Innsbruck', status: 'unbekannt', geprueft: null,
+  { name: 'Snowpark Patscherkofel', gebiet: 'Patscherkofel', region: 'Innsbruck', status: 'geschlossen', statusInfo: 'Geschlossen laut persönlicher Meldung vom 29.12.', geprueft: '2026-12-29',
     elemente: ['Boxen', 'Tubes', 'Rails', 'Miniramp'], setup: 'Drei Sektionen, vom Anfängerbereich bis zu anspruchsvollen Rail- und Tube-Lines.',
     freizeitticket: true, snowcard: true, link: 'https://www.patscherkofelbahn.at/snowpark/',
     instagram: '', instagramVon: 'Skigebiet', termine: [] },
