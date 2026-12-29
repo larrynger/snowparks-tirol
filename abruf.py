@@ -24,6 +24,9 @@ KOPF = "// Automatisch erzeugt von abruf.py. Nicht von Hand ändern.\nconst STAT
 BOT = "SnowparkStatusBot/0.1"
 WIEN = ZoneInfo("Europe/Vienna")
 
+# Von den Seiten gewünschter Mindestabstand in Sekunden
+PAUSEN = {"www.stubai.at": 10, "www.stubaier-gletscher.com": 10}
+
 OFFEN = {"open", "check", "offen", "geöffnet"}
 ZU = {"closed", "close", "xmark", "geschlossen"}
 VORBEREITUNG = {"prepare", "tilde", "in preparation", "in vorbereitung"}
@@ -95,18 +98,27 @@ def laden(url):
 
 
 def erlaubt(url):
-    """Beachtet robots.txt und wartet die gewünschte Zeit zwischen zwei Abrufen."""
+    """Beachtet robots.txt und wartet die gewünschte Zeit zwischen zwei Abrufen.
+
+    PAUSEN gilt immer, auch wenn die robots.txt gerade fehlt oder keine Pause nennt."""
+    pause = PAUSEN.get(urlsplit(url).netloc, 1)
     try:
         zeilen = laden(urljoin(url, "/robots.txt")).splitlines()
     except Fehler as e:
         if "404" in str(e):
+            print(f"Hinweis: keine robots.txt bei {url}, Pause {pause} s")
+            time.sleep(pause)
             return
         raise Fehler(f"robots.txt nicht lesbar: {e}")
     regeln = urllib.robotparser.RobotFileParser()
     regeln.parse(zeilen)
     if not regeln.can_fetch(BOT, url):
         raise Fehler("robots.txt erlaubt den Abruf nicht")
-    time.sleep(min(regeln.crawl_delay(BOT) or 1, 60))
+    genannt = regeln.crawl_delay(BOT) or 0
+    pause = min(max(pause, genannt), 60)
+    if pause > 1:
+        print(f"Pause {pause} s vor {url} (robots.txt nennt {genannt or 'keine'})")
+    time.sleep(pause)
 
 
 def deuten(wort):
