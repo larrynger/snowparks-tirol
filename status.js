@@ -1,6 +1,6 @@
 // Automatisch erzeugt von abruf.py. Nicht von Hand ändern.
 const STATUS = {
-  "abgerufen": "2027-01-02T09:57+01:00",
+  "abgerufen": "2027-01-02T10:54+01:00",
   "parks": {
     "AREA 47 Snowpark Sölden": {
       "status": "offen",
@@ -47,7 +47,7 @@ const STATUS = {
       "geprueft": "2027-01-02"
     },
     "Snowpark Fiss": {
-      "status": "geschlossen",
+      "status": "offen",
       "geprueft": "2027-01-02"
     },
     "Snowpark Gerlos": {
@@ -75,8 +75,7 @@ const STATUS = {
       "geprueft": "2027-01-02"
     },
     "Stubai Zoo Spring Garden": {
-      "status": "geschlossen",
-      "statusInfo": "In Vorbereitung",
+      "status": "offen",
       "geprueft": "2027-01-02"
     },
     "Stubai Zoo XL": {
